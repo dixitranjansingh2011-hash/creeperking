@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o d-zero-gravity-source-v2.zip
+      - run: |
+          sed -i 's/p\.hurtMarked = true;/p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));/' src/main/java/dzg/Main.java
+          sed -i '/hurtMarked/d' src/main/java/dzg/GravityGunItem.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
